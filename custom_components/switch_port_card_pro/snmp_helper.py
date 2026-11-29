@@ -17,14 +17,12 @@ import asyncio
 import logging
 import re
 from collections.abc import Awaitable, Callable
-from functools import partial
 from typing import Any, cast
 
 from homeassistant.core import HomeAssistant
 from puresnmp import V1, V2C, Client
 from puresnmp.credentials import Credentials
 from puresnmp.exc import SnmpError
-from puresnmp.transport import TSender, send_udp
 from x690.types import ObjectIdentifier, OctetString
 
 from .const import (
@@ -268,9 +266,19 @@ def _credentials(mp_model: int, community: str) -> Credentials:
     return V1(community) if mp_model == 0 else V2C(community)
 
 
-def _make_sender(timeout: int, retries: int) -> TSender:
-    """Return a puresnmp sender with custom timeout and retry settings."""
-    return partial(send_udp, timeout=timeout, retries=retries)
+def _make_client(
+    host: str, credentials: Credentials, snmp_port: int, timeout: int, retries: int
+) -> Client:
+    """Return a puresnmp client that uses the given timeout and retry settings.
+
+    They must be set on the client config: Client passes its own config's
+    timeout and retries to the sender on every request, overriding any values
+    bound into the sender, so a sender built with functools.partial silently
+    ran at puresnmp's defaults (6 s x 10 retries).
+    """
+    client = Client(host, credentials, port=snmp_port)
+    client.configure(timeout=timeout, retries=retries)
+    return client
 
 
 def _value_to_str(value: Any) -> str:
@@ -316,11 +324,8 @@ async def async_snmp_get(
     await async_prewarm_plugins(hass)
 
     try:
-        client = Client(
-            host,
-            _credentials(mp_model, community),
-            port=snmp_port,
-            sender=_make_sender(timeout, retries),
+        client = _make_client(
+            host, _credentials(mp_model, community), snmp_port, timeout, retries
         )
         value = await client.get(ObjectIdentifier(oid.strip()))
         return _value_to_str(value)
@@ -353,11 +358,8 @@ async def async_snmp_walk(
     base = base_oid.strip()
     results: dict[str, str] = {}
     try:
-        client = Client(
-            host,
-            _credentials(mp_model, community),
-            port=snmp_port,
-            sender=_make_sender(timeout, retries),
+        client = _make_client(
+            host, _credentials(mp_model, community), snmp_port, timeout, retries
         )
         oid_obj = ObjectIdentifier(base)
         walker = (
