@@ -41,7 +41,7 @@ def _answer(addr: str, a_ttl: int, cname_ttl: int | None = None) -> Any:
 @pytest.fixture
 def clock() -> Generator[Clock]:
     c = Clock()
-    with patch.object(dns_cache.time, "monotonic", c):
+    with patch(f"{dns_cache.__name__}.time.monotonic", c):
         yield c
 
 

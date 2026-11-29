@@ -66,7 +66,9 @@ async def test_fast_poll_fails_instead_of_republishing(hass: HomeAssistant) -> N
         ports={"1": {"rx": 5, "tx": 5}}, bandwidth_mbps=0.0, system={}
     )
 
-    async def _bulk(hass: Any, host: str, c: str, p: int, oids: list[str], **kw: Any):
+    async def _bulk(
+        hass: Any, host: str, c: str, p: int, oids: list[str], **kw: Any
+    ) -> dict[str, str | None]:
         return dict.fromkeys(oids)
 
     with (
