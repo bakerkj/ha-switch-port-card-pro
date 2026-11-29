@@ -467,6 +467,28 @@ class SwitchPortCoordinator(DataUpdateCoordinator[SwitchPortData]):
                 return_exceptions=True,
             )
 
+            # The helpers swallow SNMP and network errors and return {}, so a
+            # switch that is down or cannot be resolved produces an all-empty
+            # port-table round rather than an exception. A live switch always
+            # answers IF-MIB, so report that as a failed update: entities go
+            # unavailable instead of showing every port off.
+            if not any(
+                raw and not isinstance(raw, BaseException)
+                for raw in (
+                    hc_rx_raw,
+                    hc_tx_raw,
+                    in_errors_raw,
+                    out_errors_raw,
+                    in_discards_raw,
+                    out_discards_raw,
+                    admin_status_raw,
+                    last_change_raw,
+                    high_speed_raw,
+                    *results,
+                )
+            ):
+                raise UpdateFailed(f"No SNMP data from {self.host}")
+
             walk_map: dict[str, dict[str, str]] = {}
             for key, result in zip(
                 [k for k in oids_to_walk if self.base_oids.get(k)], results
@@ -1227,6 +1249,8 @@ class SwitchPortCoordinator(DataUpdateCoordinator[SwitchPortData]):
                 ports=ports_data, bandwidth_mbps=bandwidth_mbps, system=system
             )
 
+        except UpdateFailed:
+            raise
         except Exception as err:
             _LOGGER.exception("Update failed for %s", self.host)
             raise UpdateFailed(str(err)) from err
@@ -1279,6 +1303,11 @@ class SwitchPortCoordinator(DataUpdateCoordinator[SwitchPortData]):
             mp_model=self.mp_model,
         )
 
+        if all(results.get(p[3]) is None for p in plans):
+            # Same rule as the full poll: nothing answered, so the switch is
+            # down or cannot be resolved. Fail instead of re-publishing the
+            # previous snapshot as if it were current.
+            raise UpdateFailed(f"No SNMP data from {self.host}")
         new_ports = {p: dict(v) for p, v in prev.ports.items()}
         for port, if_index, kind, oid in plans:
             val = results.get(oid)

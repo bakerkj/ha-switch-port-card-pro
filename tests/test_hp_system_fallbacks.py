@@ -20,6 +20,7 @@ import pytest
 from homeassistant.core import HomeAssistant
 
 from custom_components.switch_port_card_pro.const import (
+    CONF_OID_IFHCINOCTETS,
     HP_OID_CPU_REALTIME,
     HP_OID_FIRMWARE,
     HP_OID_MEMORY_TOTAL,
@@ -46,7 +47,12 @@ class FakeSnmp:
         self.hp_gate: asyncio.Event | None = None
         self.hp_expected = 0
 
-    async def walk(self, *args: Any, **kwargs: Any) -> dict[str, str]:
+    async def walk(
+        self, hass: Any, host: str, community: str, port: int, oid: str, **kw: Any
+    ) -> dict[str, str]:
+        # A live switch always answers IF-MIB; an all-empty poll now fails.
+        if oid == CONF_OID_IFHCINOCTETS:
+            return {f"{CONF_OID_IFHCINOCTETS}.1": "1000"}
         return {}
 
     async def bulk_get(self, *args: Any, **kwargs: Any) -> dict[str, str]:
