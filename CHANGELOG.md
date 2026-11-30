@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.6](https://github.com/bakerkj/ha-switch-port-card-pro/compare/v1.1.5...v1.1.6) (2026-11-30)
+
+
+### Bug Fixes
+
+* **snmp:** apply the configured timeout and retries to every request ([#118](https://github.com/bakerkj/ha-switch-port-card-pro/issues/118)) ([3eb2e58](https://github.com/bakerkj/ha-switch-port-card-pro/commit/3eb2e5890423803ddb71e8194f88ab1afec87b81))
+* **snmp:** resolve hosts off the event loop, honouring the DNS TTL ([#121](https://github.com/bakerkj/ha-switch-port-card-pro/issues/121)) ([2766059](https://github.com/bakerkj/ha-switch-port-card-pro/commit/276605924a0dcee7bb2f34feb5efaffb2d65b753))
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#116](https://github.com/bakerkj/ha-switch-port-card-pro/issues/116)) ([59c2321](https://github.com/bakerkj/ha-switch-port-card-pro/commit/59c232199c08ab66feb314df7fe350b620e7f515))
+* **deps:** update dependency uv to v0.13.10 ([#120](https://github.com/bakerkj/ha-switch-port-card-pro/issues/120)) ([8833578](https://github.com/bakerkj/ha-switch-port-card-pro/commit/8833578a3d87abda9a4737dd2966b1035a6351f4))
+* **deps:** update pre-commit hook python-jsonschema/check-jsonschema to v0.40.0 ([#119](https://github.com/bakerkj/ha-switch-port-card-pro/issues/119)) ([2c42d02](https://github.com/bakerkj/ha-switch-port-card-pro/commit/2c42d027a9bb9dd067e26125a871add0f78e0eab))
+
 ## [1.1.5](https://github.com/bakerkj/ha-switch-port-card-pro/compare/v1.1.4...v1.1.5) (2026-11-24)
 
 
