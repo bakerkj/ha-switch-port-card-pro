@@ -34,6 +34,7 @@ from .const import (
     CONF_OID_SYSDESCR,
     HP_MANUFACTURER_KEYWORDS,
 )
+from .dns_cache import async_resolve_host
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -323,9 +324,13 @@ async def async_snmp_get(
 
     await async_prewarm_plugins(hass)
 
+    address = await async_resolve_host(host)
+    if address is None:
+        return None
+
     try:
         client = _make_client(
-            host, _credentials(mp_model, community), snmp_port, timeout, retries
+            address, _credentials(mp_model, community), snmp_port, timeout, retries
         )
         value = await client.get(ObjectIdentifier(oid.strip()))
         return _value_to_str(value)
@@ -355,11 +360,15 @@ async def async_snmp_walk(
 
     await async_prewarm_plugins(hass)
 
+    address = await async_resolve_host(host)
+    if address is None:
+        return {}
+
     base = base_oid.strip()
     results: dict[str, str] = {}
     try:
         client = _make_client(
-            host, _credentials(mp_model, community), snmp_port, timeout, retries
+            address, _credentials(mp_model, community), snmp_port, timeout, retries
         )
         oid_obj = ObjectIdentifier(base)
         walker = (
