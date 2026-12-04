@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.7](https://github.com/bakerkj/ha-switch-port-card-pro/compare/v1.1.6...v1.1.7) (2026-12-04)
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#126](https://github.com/bakerkj/ha-switch-port-card-pro/issues/126)) ([e771e3b](https://github.com/bakerkj/ha-switch-port-card-pro/commit/e771e3bb5c573d480d5d5c1e83e03d229acfe6df))
+* **deps:** update dependency uv to v0.13.12 ([#124](https://github.com/bakerkj/ha-switch-port-card-pro/issues/124)) ([3bd7135](https://github.com/bakerkj/ha-switch-port-card-pro/commit/3bd7135dab169eb8862dd3954c45b5ab9062feea))
+* **deps:** update github-actions ([#122](https://github.com/bakerkj/ha-switch-port-card-pro/issues/122)) ([1462bb5](https://github.com/bakerkj/ha-switch-port-card-pro/commit/1462bb5b3429dc326d237ecdbc29d8497db50867))
+* **deps:** update github-actions ([#125](https://github.com/bakerkj/ha-switch-port-card-pro/issues/125)) ([355d655](https://github.com/bakerkj/ha-switch-port-card-pro/commit/355d6559cb4f593c173b3a2b5a5c906a20717af4))
+
 ## [1.1.6](https://github.com/bakerkj/ha-switch-port-card-pro/compare/v1.1.5...v1.1.6) (2026-11-30)
 
 
