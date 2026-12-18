@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.1.7](https://github.com/bakerkj/ha-switch-port-card-pro/compare/v1.1.6...v1.1.7) (2026-12-18)
+
+
+### Miscellaneous Chores
+
+* **deps:** lock file maintenance ([#126](https://github.com/bakerkj/ha-switch-port-card-pro/issues/126)) ([e771e3b](https://github.com/bakerkj/ha-switch-port-card-pro/commit/e771e3bb5c573d480d5d5c1e83e03d229acfe6df))
+* **deps:** lock file maintenance ([#136](https://github.com/bakerkj/ha-switch-port-card-pro/issues/136)) ([03aea71](https://github.com/bakerkj/ha-switch-port-card-pro/commit/03aea7171197cc900d3cebe4b4964e6fd544bcc0))
+* **deps:** update anthropics/claude-code-action action to v1.0.296 ([#127](https://github.com/bakerkj/ha-switch-port-card-pro/issues/127)) ([6e658d3](https://github.com/bakerkj/ha-switch-port-card-pro/commit/6e658d3ef1d80b283a11ada32d2c1523be5e6339))
+* **deps:** update dependency uv to v0.13.12 ([#124](https://github.com/bakerkj/ha-switch-port-card-pro/issues/124)) ([3bd7135](https://github.com/bakerkj/ha-switch-port-card-pro/commit/3bd7135dab169eb8862dd3954c45b5ab9062feea))
+* **deps:** update dependency uv to v0.13.13 ([#128](https://github.com/bakerkj/ha-switch-port-card-pro/issues/128)) ([0e9cb82](https://github.com/bakerkj/ha-switch-port-card-pro/commit/0e9cb8286c923b3d6890eee6fff46f883a4d5493))
+* **deps:** update dependency uv to v0.13.14 ([#131](https://github.com/bakerkj/ha-switch-port-card-pro/issues/131)) ([2de1019](https://github.com/bakerkj/ha-switch-port-card-pro/commit/2de101954ba6ceba946cb88f44ddc865dd6960bb))
+* **deps:** update dependency uv to v0.13.15 ([#133](https://github.com/bakerkj/ha-switch-port-card-pro/issues/133)) ([34fa675](https://github.com/bakerkj/ha-switch-port-card-pro/commit/34fa675076dfcb69c61e50651b5671eecb148a92))
+* **deps:** update dependency uv to v0.14.0 ([#137](https://github.com/bakerkj/ha-switch-port-card-pro/issues/137)) ([5430ba5](https://github.com/bakerkj/ha-switch-port-card-pro/commit/5430ba5d061a904916da2a674248eead833798c5))
+* **deps:** update github-actions ([#122](https://github.com/bakerkj/ha-switch-port-card-pro/issues/122)) ([1462bb5](https://github.com/bakerkj/ha-switch-port-card-pro/commit/1462bb5b3429dc326d237ecdbc29d8497db50867))
+* **deps:** update github-actions ([#125](https://github.com/bakerkj/ha-switch-port-card-pro/issues/125)) ([355d655](https://github.com/bakerkj/ha-switch-port-card-pro/commit/355d6559cb4f593c173b3a2b5a5c906a20717af4))
+* **deps:** update github-actions ([#134](https://github.com/bakerkj/ha-switch-port-card-pro/issues/134)) ([5b27c96](https://github.com/bakerkj/ha-switch-port-card-pro/commit/5b27c96dd685190cd4f1e7bb60639f6d63cab79d))
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([#129](https://github.com/bakerkj/ha-switch-port-card-pro/issues/129)) ([2a3a197](https://github.com/bakerkj/ha-switch-port-card-pro/commit/2a3a197856a7bc9a411b4da94c56aadec10d9dee))
+* **deps:** update pre-commit hook astral-sh/ruff-pre-commit to v0.17.7 ([#132](https://github.com/bakerkj/ha-switch-port-card-pro/issues/132)) ([5c9d98d](https://github.com/bakerkj/ha-switch-port-card-pro/commit/5c9d98d1d1efeeff718b1e0f3d3f0e521b575cad))
+* **deps:** update pre-commit hook astral-sh/ruff-pre-commit to v0.17.8 ([#138](https://github.com/bakerkj/ha-switch-port-card-pro/issues/138)) ([0cd3cac](https://github.com/bakerkj/ha-switch-port-card-pro/commit/0cd3cacef22820a8378ca22ed4d9bcd96b412b64))
+* **deps:** update pre-commit hook rbubley/mirrors-prettier to v3.10.2 ([#130](https://github.com/bakerkj/ha-switch-port-card-pro/issues/130)) ([b3338cb](https://github.com/bakerkj/ha-switch-port-card-pro/commit/b3338cbe76780d9fb110ef5dc421d1290e9a8d74))
+* **deps:** update pre-commit hook rbubley/mirrors-prettier to v3.10.3 ([#135](https://github.com/bakerkj/ha-switch-port-card-pro/issues/135)) ([4894d9e](https://github.com/bakerkj/ha-switch-port-card-pro/commit/4894d9ee67a4c9e284a10c12cf91bd86db8230b9))
+
 ## [1.1.6](https://github.com/bakerkj/ha-switch-port-card-pro/compare/v1.1.5...v1.1.6) (2026-11-30)
 
 
